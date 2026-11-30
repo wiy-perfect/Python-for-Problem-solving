@@ -16,7 +16,7 @@ average_amount_per_booking=0
 
 #generating a ticket number
 def generate_next_ticket(current_ticket):
-    prefix= current_ticket[0] #stores teh integer part of the current ticket
+    prefix= current_ticket[0] #stores the letter part of the current ticket
     next_num= int(current_ticket[1:])+1 #converting integer part into integer data type and incrementing
 
     return f"{prefix}{next_num:05d}" # new ticket num is returned
@@ -33,12 +33,16 @@ while True:
    if user_choice == "1":
 
       full_name= input("Enter your full name: ").strip()
-      user_age= int(input("Enter your age: ")).strip() 
+      try:
+        user_age= int(input("Enter your age: ").strip())
+      except ValueError:
+        print("Error: age must be a number!")
+        continue
       departure_city= (input("Which city are you departing from?(Accra,Kumasi) ").strip()).lower()
       destination_city= (input("Which city are you heading to?(Takoradi,Kumasi,Tamale) ").strip()).lower()
 
       # restricting user input to integers to avoid spelling errors
-      seat_class=input("Choose a seat class(Enter 1 or 2):  \n1. Standard  \n2. VIP ").split()
+      seat_class=input("Choose a seat class(Enter 1 or 2):  \n1. Standard  \n2. VIP ").strip()
       if seat_class == "1": seat_class= "Standard"
       elif seat_class == "2": seat_class= "VIP"
       else: 
@@ -60,14 +64,12 @@ while True:
       original_price= None
 
       if seat_class == "Standard": #standard fares
-        standard_tickets_sold +=1
         if departure_city== "accra" and destination_city== "kumasi": original_price= 120
         elif departure_city == "accra" and destination_city == "takoradi": original_price= 100
         elif departure_city == "accra" and destination_city == "tamale":  original_price= 220
         elif departure_city == "kumasi" and destination_city == "tamale": original_price=180
         
       elif seat_class == "VIP": # VIP fares
-        vip_tickets_sold +=1
         if departure_city== "accra" and destination_city== "kumasi": original_price= 180
         elif departure_city == "accra" and destination_city == "takoradi": original_price= 160
         elif departure_city == "accra" and destination_city == "tamale":  original_price= 300
@@ -78,6 +80,7 @@ while True:
         continue
 
       current_ticket=generate_next_ticket(ticket_number)
+      ticket_number= current_ticket # so the next booking gets a new number
 
     #discount
       original_group_price= original_price * number_of_tickets 
@@ -103,6 +106,10 @@ while True:
     # updating statistical info (used later in feature 2)
       total_passengers +=1
       total_tickets_sold +=number_of_tickets
+      if seat_class == "Standard":
+        standard_tickets_sold += number_of_tickets
+      else:
+        vip_tickets_sold += number_of_tickets
       total_revenue_collected += final_bill
 
       total_discount= original_group_price- final_bill
@@ -136,4 +143,4 @@ while True:
         print("Thank you for using Swift Travel Ghana. Goodbye!")
         break
    else:
-      print("Error: Inalid choice. Please enter 1, 2 or 3.")
+      print("Error: Invalid choice. Please enter 1, 2 or 3.")

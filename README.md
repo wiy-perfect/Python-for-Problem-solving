@@ -19,7 +19,7 @@ They are listed roughly from first to most advanced, so you can follow how my Py
 
 ## Running a program
 
-You need Python 3.9 or newer. No extra packages are required.
+You need Python 3.10 or newer. No extra packages are required.
 
 ```bash
 git clone https://github.com/wiy-perfect/Python-for-Problem-solving.git
